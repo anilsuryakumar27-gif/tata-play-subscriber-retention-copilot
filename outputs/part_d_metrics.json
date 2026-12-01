@@ -1,0 +1,138 @@
+{
+  "llm_demonstrations": {
+    "no_authorization_status": 401,
+    "wrong_url_status": 404,
+    "max_tokens_finish_reason": "length",
+    "name_alone": "I do not know your name.",
+    "name_with_history": "Your name is Asha.",
+    "simple_calls": 30,
+    "rate_limits_recovered": 3,
+    "post_calls_total": 33
+  },
+  "classifier": {
+    "weak": {
+      "valid_labels": 0,
+      "total": 146,
+      "accuracy": 0.0,
+      "correct": 0,
+      "rate_limits_recovered": 18
+    },
+    "zero_shot": {
+      "valid_labels": 146,
+      "total": 146,
+      "accuracy": 0.8425,
+      "correct": 123,
+      "rate_limits_recovered": 18
+    },
+    "few_shot": {
+      "valid_labels": 146,
+      "total": 146,
+      "accuracy": 0.9726,
+      "correct": 142,
+      "rate_limits_recovered": 18
+    },
+    "few_shot_wrong_tickets": [
+      {
+        "ticket_id": "T0041",
+        "true_category": "plan_change",
+        "zero_shot": "billing",
+        "few_shot": "billing",
+        "text": "Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan."
+      },
+      {
+        "ticket_id": "T0094",
+        "true_category": "cancellation",
+        "zero_shot": "signal",
+        "few_shot": "signal",
+        "text": "I want to cancel my subscription because the picture keeps freezing."
+      },
+      {
+        "ticket_id": "T0110",
+        "true_category": "signal",
+        "zero_shot": "signal",
+        "few_shot": "cancellation",
+        "text": "Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night."
+      },
+      {
+        "ticket_id": "T0136",
+        "true_category": "signal",
+        "zero_shot": "signal",
+        "few_shot": "cancellation",
+        "text": "Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help."
+      }
+    ]
+  },
+  "ticket_extraction": {
+    "outcomes": {
+      "valid_first_attempt": 118,
+      "valid_after_one_retry": 28,
+      "manual_review": 4
+    },
+    "first_attempt_failures": {
+      "invalid_json": 16,
+      "schema_invalid_json": 16
+    },
+    "first_attempt_failure_details": {
+      "chatty_non_json": 12,
+      "unreadable_non_json": 4,
+      "urgency_out_of_range": 6,
+      "category_outside_literal": 10
+    },
+    "rate_limits_recovered": 23,
+    "valid_records": 146,
+    "wants_refund_true": 31,
+    "null_subscriber_ids": 75,
+    "pydantic_demonstrations": [
+      {
+        "input": "urgency='3'",
+        "result": 3,
+        "type": "int"
+      },
+      {
+        "field": "urgency",
+        "error_type": "less_than_equal"
+      },
+      {
+        "field": "category",
+        "error_type": "literal_error"
+      }
+    ]
+  },
+  "retrieval": {
+    "chunks_400_60": {
+      "total": 13,
+      "per_file": {
+        "cancellation_policy.txt": 2,
+        "plan_change_policy.txt": 3,
+        "recharge_and_refund_policy.txt": 3,
+        "retention_offers_policy.txt": 3,
+        "technical_support_policy.txt": 2
+      }
+    },
+    "retrieval": {
+      "answerable_top3_file_hits": 12,
+      "answerable_top1_file_hits": 12,
+      "answerable_top1_similarity_min": 0.33399319648742676,
+      "answerable_top1_similarity_max": 0.6365547180175781,
+      "answerable_top1_similarity_mean": 0.5135308802127838,
+      "unanswerable_top1_similarities": [
+        0.06939208507537842,
+        -0.046614885330200195,
+        0.29544514417648315,
+        0.30370235443115234
+      ],
+      "keyword_baseline_top1_correct": 9,
+      "rejection_threshold": 0.31884777545928955,
+      "grounded_expected_facts": 12,
+      "unanswerable_fallbacks": 4,
+      "ungrounded_unique_answers": 1,
+      "closest_unanswerable_question": "Is international roaming available on the mobile app?"
+    },
+    "chunks_200_30": {
+      "total": 25,
+      "expected_facts_in_top3": 11,
+      "grounded_answers_with_fact": 8
+    },
+    "rate_limits_recovered_during_rag": 1
+  }
+}

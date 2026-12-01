@@ -1,0 +1,15 @@
+{
+  "valid_briefs": 15,
+  "risk_bands": {
+    "High": 14,
+    "Medium": 1
+  },
+  "recommended_actions": {
+    "Offer an auto-renew setup call and a 7 day grace extension.": 4,
+    "Offer a loyalty discount of 15 percent on the next three recharges.": 4,
+    "Offer a free add-on pack for 2 months.": 6,
+    "No retention offer applies; keep monitoring the account.": 1
+  },
+  "rate_limits_recovered": 1,
+  "all_consistent": true
+}

@@ -1,0 +1,263 @@
+{
+  "raw_audit": {
+    "subscribers": {
+      "shape": [
+        2415,
+        17
+      ],
+      "dtypes": {
+        "subscriber_id": "object",
+        "city": "object",
+        "plan_id": "object",
+        "tenure_months": "int64",
+        "age": "float64",
+        "payment_mode": "object",
+        "auto_renew": "object",
+        "add_on_count": "int64",
+        "monthly_recharge_inr": "int64",
+        "hours_watched_per_week": "float64",
+        "hd_hours_per_week": "float64",
+        "sports_hours_per_week": "float64",
+        "channels_watched": "int64",
+        "support_calls_90d": "int64",
+        "closure_request_logged": "object",
+        "next_cycle_recharge_inr": "float64",
+        "churned": "int64"
+      },
+      "missing": {
+        "subscriber_id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "city": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "plan_id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "tenure_months": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "age": {
+          "count": 99,
+          "percent": 4.1
+        },
+        "payment_mode": {
+          "count": 116,
+          "percent": 4.8
+        },
+        "auto_renew": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "add_on_count": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "monthly_recharge_inr": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "hours_watched_per_week": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "hd_hours_per_week": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "sports_hours_per_week": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "channels_watched": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "support_calls_90d": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "closure_request_logged": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "next_cycle_recharge_inr": {
+          "count": 516,
+          "percent": 21.37
+        },
+        "churned": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "exact_duplicates": 15
+    },
+    "recharges": {
+      "shape": [
+        13055,
+        6
+      ],
+      "dtypes": {
+        "recharge_id": "object",
+        "subscriber_id": "object",
+        "recharge_date": "object",
+        "amount_inr": "object",
+        "status": "object",
+        "channel": "object"
+      },
+      "missing": {
+        "recharge_id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "subscriber_id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "recharge_date": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "amount_inr": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "status": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "channel": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "exact_duplicates": 60
+    }
+  },
+  "clean": {
+    "subscribers_rows": 2400,
+    "recharges_rows": 12985,
+    "recharge_duplicates_removed": 60,
+    "unknown_recharge_subscribers_removed": 10,
+    "amounts_rebuilt": 364,
+    "raw_city_spelling_count": 22,
+    "raw_auto_renew_spelling_count": 6,
+    "raw_status_spelling_count": 6,
+    "raw_non_plain_amount_count": 366,
+    "city_counts": {
+      "Bengaluru": 386,
+      "Chennai": 391,
+      "Delhi": 436,
+      "Hyderabad": 262,
+      "Kolkata": 156,
+      "Mumbai": 524,
+      "Pune": 245
+    },
+    "auto_renew_counts": {
+      "No": 1355,
+      "Yes": 1045
+    },
+    "churned": 514,
+    "churn_rate_percent": 21.42,
+    "status_counts": {
+      "failed": 1422,
+      "pending": 121,
+      "success": 11442
+    },
+    "successful_amount_inr": 6457573,
+    "invalid_ages_set_missing": 6
+  },
+  "queries": {
+    "q1": [
+      {
+        "plan_name": "Premium",
+        "total_revenue_inr": 1471199.0,
+        "average_recharge_inr": 860.35,
+        "distinct_subscribers": 339
+      },
+      {
+        "plan_name": "Standard",
+        "total_revenue_inr": 1323622.0,
+        "average_recharge_inr": 492.6,
+        "distinct_subscribers": 559
+      },
+      {
+        "plan_name": "Standard HD",
+        "total_revenue_inr": 1283471.0,
+        "average_recharge_inr": 645.61,
+        "distinct_subscribers": 407
+      },
+      {
+        "plan_name": "Premium Plus",
+        "total_revenue_inr": 1262398.0,
+        "average_recharge_inr": 1075.3,
+        "distinct_subscribers": 228
+      },
+      {
+        "plan_name": "Basic",
+        "total_revenue_inr": 782554.0,
+        "average_recharge_inr": 326.61,
+        "distinct_subscribers": 493
+      },
+      {
+        "plan_name": "Basic Lite",
+        "total_revenue_inr": 334329.0,
+        "average_recharge_inr": 224.83,
+        "distinct_subscribers": 298
+      }
+    ],
+    "q2_count": 76,
+    "q2_zero_tenure": 68,
+    "q3_rank1_counts": {
+      "Bengaluru": 10,
+      "Chennai": 10,
+      "Delhi": 5,
+      "Hyderabad": 5,
+      "Kolkata": 2,
+      "Mumbai": 6,
+      "Pune": 4
+    },
+    "q4": [
+      {
+        "recharge_id": "R000053",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2025-10-15",
+        "amount_inr": 498.0,
+        "running_total_inr": 498.0
+      },
+      {
+        "recharge_id": "R000055",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2025-12-15",
+        "amount_inr": 498.0,
+        "running_total_inr": 996.0
+      },
+      {
+        "recharge_id": "R000056",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2026-01-15",
+        "amount_inr": 498.0,
+        "running_total_inr": 1494.0
+      },
+      {
+        "recharge_id": "R000057",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2026-02-15",
+        "amount_inr": 498.0,
+        "running_total_inr": 1992.0
+      },
+      {
+        "recharge_id": "R000058",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2026-03-13",
+        "amount_inr": 498.0,
+        "running_total_inr": 2490.0
+      }
+    ]
+  },
+  "missing_values_filled": false
+}
